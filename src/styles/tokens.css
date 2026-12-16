@@ -1,0 +1,100 @@
+/* =========================================================================
+   Urban Station : design tokens
+   Source : Figma « Urban Station » (GLg9X14W36kMnMgti7DjcG), page Foundations (0:1)
+   Ce fichier est LA source de vérité. Ne pas mettre de hex ailleurs.
+   ========================================================================= */
+
+:root {
+  /* ---------- Primitives : brand ---------- */
+  --color-brand-blue: #1f3c90;
+  --color-brand-jade: #00ab95;
+  --color-brand-pearl: #d8dee7;
+  --color-brand-white: #ffffff;
+  --color-brand-red: #eb3c37;
+  --color-brand-pink: #eba0c8;
+  --color-brand-orange: #f0aa00;
+  --color-brand-turquoise: #00a0be;
+
+  /* ---------- Primitives : échelles ---------- */
+  --color-blue-50: #eff6ff;  --color-blue-100: #dbeafe; --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd; --color-blue-400: #60a5fa; --color-blue-500: #3b82f6;
+  --color-blue-600: #2562eb; --color-blue-700: #1d4ed8; --color-blue-800: #1e40af;
+  --color-blue-900: #1f3c90; --color-blue-950: #172554;
+
+  --color-jade-50: #effefa;  --color-jade-100: #c7fff1; --color-jade-200: #90ffe5;
+  --color-jade-300: #51f7d6; --color-jade-400: #1de4c3; --color-jade-500: #04c8ab;
+  --color-jade-600: #00ab95; --color-jade-700: #058072; --color-jade-800: #0a655b;
+  --color-jade-900: #0d544c; --color-jade-950: #003330;
+
+  --color-pearl-50: #f4f6f9;  --color-pearl-100: #eceff3; --color-pearl-200: #d8dee7;
+  --color-pearl-300: #c6cedb; --color-pearl-400: #aeb6cb; --color-pearl-500: #98a0bc;
+  --color-pearl-600: #8288a9; --color-pearl-700: #6f7393; --color-pearl-800: #5b5f78;
+  --color-pearl-900: #4d5062; --color-pearl-950: #2d2f39;
+
+  --color-red-500: #eb3c37;   --color-pink-300: #eba0c8;
+  --color-orange-100: #fff7c1; --color-orange-400: #ffc30d; --color-orange-500: #f0aa00;
+  --color-turquoise-600: #00a0be;
+
+  /* ---------- Sémantique : fonds ---------- */
+  --background-default: #ffffff;
+  --background-elevated: #ffffff;
+  --background-surface: var(--color-pearl-50);     /* #f4f6f9 */
+  --background-brand: var(--color-blue-900);       /* #1f3c90 */
+  --background-inverted: var(--color-blue-950);    /* #172554 : footer, section sombre */
+  --background-accent: var(--color-jade-600);      /* #00ab95 : CTA */
+  --background-brand-subtle: var(--color-blue-50);  /* #eff6ff : fond du tunnel de réservation */
+  --background-selected: var(--color-jade-50);     /* #effefa : chip / carte sélectionnée */
+  --background-secondary-on-dark: #ffffff1a;
+  --background-highlight: var(--color-orange-100); /* #fff7c1 : section jaune « plan des lieux » */
+
+  /* ---------- Sémantique : texte & icônes ---------- */
+  --text-icon-default: var(--color-pearl-950);     /* #2d2f39 */
+  --text-icon-secondary: var(--color-pearl-700);   /* #6f7393 */
+  --text-icon-tertiary: var(--color-pearl-500);    /* #98a0bc */
+  --text-icon-brand: var(--color-blue-900);        /* #1f3c90 */
+  --text-icon-brand-on-dark: var(--color-blue-100);/* #dbeafe : titres sur fond inverted */
+  --text-icon-accent: var(--color-jade-700);       /* #058072 */
+  --text-icon-inverted: #ffffff;
+  --text-icon-inverted-secondary: #ffffffbf;
+  --text-icon-separator: var(--color-pearl-300);   /* #c6cedb */
+
+  /* ---------- Sémantique : bordures ---------- */
+  --border-default: var(--color-pearl-200);        /* #d8dee7 */
+  --border-subtle: var(--color-pearl-100);         /* #eceff3 */
+  --border-accent: var(--color-jade-600);          /* #00ab95 */
+
+  /* ---------- Illustrations / Symboles ---------- */
+  --illustration-jade: #04c8ab;
+  --illustration-orange: #ffc30d;
+  --illustration-blue: #3b82f6;
+  --illustration-blue-dark: #1e40af;
+  --illustration-red: #eb3c37;
+  --illustration-pink: #eba0c8;
+
+  /* ---------- Lignes de métro ---------- */
+  --metro-ligne-1: #ffcd08;
+  --metro-ligne-4: #be418d;
+  --metro-ligne-8: #d282be;
+  --metro-ligne-10: #e3b32a;
+  --metro-ligne-5: #f5904c;
+  --metro-ligne-6: #76c697;
+  --metro-ligne-9: #cdc92b;
+  --metro-numero-fonce: #221f21;
+
+  /* ---------- Radius ---------- */
+  --radius-2: 2px; --radius-4: 4px; --radius-6: 6px; --radius-8: 8px;
+  --radius-12: 12px; --radius-16: 16px; --radius-24: 24px; --radius-32: 32px;
+  --radius-40: 40px; --radius-64: 64px; --radius-full: 9999px;
+
+  /* ---------- Ombres ---------- */
+  --shadow-raised: 0 1px 2px 0 #0c12200a, 0 2px 6px -1px #0c12200f;
+  --shadow-overlay: 0 4px 8px -2px #0c122014, 0 12px 24px -6px #0c122024;
+  --shadow-modal: 0 8px 16px -4px #0c12201a, 0 24px 48px -12px #0c12203d;
+
+  /* ---------- Typo ---------- */
+  --font-display: "DIN Condensed", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-text: "Source Sans 3", system-ui, sans-serif;
+
+  /* ---------- Layout ---------- */
+  --container: 1200px;
+}

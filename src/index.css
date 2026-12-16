@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+/* Mapping tokens → classes Tailwind (bg-surface, text-secondary, border-default…) */
+@theme inline {
+  --color-default: var(--background-default);
+  --color-surface: var(--background-surface);
+  --color-brand: var(--background-brand);
+  --color-inverted: var(--background-inverted);
+  --color-accent: var(--background-accent);
+  --color-selected: var(--background-selected);
+  --color-brand-subtle: var(--background-brand-subtle);
+  --color-on-dark: var(--background-secondary-on-dark);
+  --color-highlight: var(--background-highlight);
+
+  --color-fg: var(--text-icon-default);
+  --color-fg-secondary: var(--text-icon-secondary);
+  --color-fg-tertiary: var(--text-icon-tertiary);
+  --color-fg-brand: var(--text-icon-brand);
+  --color-fg-brand-on-dark: var(--text-icon-brand-on-dark);
+  --color-fg-accent: var(--text-icon-accent);
+  --color-fg-inverted: var(--text-icon-inverted);
+  --color-fg-inverted-secondary: var(--text-icon-inverted-secondary);
+  --color-separator: var(--text-icon-separator);
+
+  --color-line: var(--border-default);
+  --color-line-subtle: var(--border-subtle);
+  --color-line-accent: var(--border-accent);
+
+  --radius-xs: var(--radius-4);
+  --radius-card: var(--radius-24);
+
+  --shadow-raised: var(--shadow-raised);
+  --shadow-overlay: var(--shadow-overlay);
+  --shadow-modal: var(--shadow-modal);
+
+  --font-display: var(--font-display);
+  --font-text: var(--font-text);
+}
+
+/* ---------- Styles typo Figma ---------- */
+@layer components {
+  .h1 { font-family: var(--font-display); font-weight: 700; font-size: 80px; line-height: 1; letter-spacing: -0.02em; }
+  .h2 { font-family: var(--font-display); font-weight: 700; font-size: 56px; line-height: 1; letter-spacing: -0.02em; }
+  .h3 { font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1.1; letter-spacing: -0.01em; }
+  .t-overline { font-family: var(--font-display); font-weight: 700; font-size: 16px; line-height: 1.2; letter-spacing: -0.01em; text-transform: uppercase; }
+
+  .t-xl { font-family: var(--font-text); font-weight: 500; font-size: 20px; line-height: normal; }
+  .t-lg { font-family: var(--font-text); font-weight: 400; font-size: 18px; line-height: normal; }
+  .t-lg-medium { font-family: var(--font-text); font-weight: 500; font-size: 18px; line-height: normal; }
+  .t-md { font-family: var(--font-text); font-weight: 400; font-size: 16px; line-height: normal; }
+  .t-md-medium { font-family: var(--font-text); font-weight: 500; font-size: 16px; line-height: normal; }
+  .t-sm { font-family: var(--font-text); font-weight: 400; font-size: 14px; line-height: normal; }
+  .t-xs { font-family: var(--font-text); font-weight: 400; font-size: 12px; line-height: normal; }
+  .caption { font-family: var(--font-text); font-weight: 500; font-size: 12px; line-height: normal; text-transform: uppercase; }
+
+  .container-us { width: 100%; max-width: var(--container); margin-inline: auto; }
+}
+
+html, body { margin: 0; background: var(--background-default); color: var(--text-icon-default); font-family: var(--font-text); -webkit-font-smoothing: antialiased; }
+body { min-width: 1440px; }
+button { cursor: pointer; font: inherit; }
+button:disabled { cursor: default; }
+img { display: block; }

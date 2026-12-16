@@ -1,0 +1,31 @@
+{
+  "name": "urban-station-proto",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "build:pages": "PAGES_BASE=/urban-station-proto/ vite build && cp dist/index.html dist/404.html && touch dist/.nojekyll",
+    "deploy": "npm run build:pages && cd dist && git init -q -b gh-pages && git add -A && git -c user.name=TheoHls -c user.email=TheoHls@users.noreply.github.com commit -q -m 'Mise en ligne du proto' && git push -f git@github.com:TheoHls/urban-station-proto.git gh-pages"
+  },
+  "dependencies": {
+    "lucide-react": "^1.93.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.97.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3"
+  }
+}
