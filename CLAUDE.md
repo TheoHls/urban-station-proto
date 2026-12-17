@@ -33,6 +33,13 @@ Figma : fichier `GLg9X14W36kMnMgti7DjcG` (Urban Station)
 - `npm run deploy` : build avec le sous-dossier GitHub Pages (`PAGES_BASE`) puis publie `dist/` sur la branche `gh-pages`.
 - Les chemins d'images restent écrits `/images/...` dans le code : `vite.config.ts` les préfixe au build.
 
+## Synchronisation (Claude la fait seul, sans qu'on le demande)
+Deux designers travaillent sur ce proto, chacun dans sa copie du projet. Ils ne connaissent pas Git : ne jamais leur demander de taper une commande Git.
+1. **Avant de modifier quoi que ce soit** : `git pull` pour récupérer les modifs de l'autre.
+2. **Après chaque modif demandée et vérifiée** : commit (message court en français) puis `git push`, puis `npm run deploy` pour mettre à jour le lien partagé.
+3. Si `git pull` signale un conflit : montrer les deux versions en termes simples (ce que chacun a changé à l'écran) et laisser l'utilisateur choisir.
+4. Première séance d'un collègue : voir `DEMARRER.md`. S'il n'est pas connecté à GitHub, le guider pas à pas.
+
 ## Structure
 ```
 src/

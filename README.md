@@ -3,6 +3,8 @@
 Prototype codé (desktop 1440 px) pour valider la direction artistique d'Urban Station avec le client.
 Données en dur, interactions simulées : pas de backend.
 
+**Nouveau sur le projet ? Lis [DEMARRER.md](DEMARRER.md).**
+
 ## Lancer en local
 
 ```bash
