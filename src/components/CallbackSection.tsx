@@ -23,7 +23,8 @@ export default function CallbackSection({ variant }: { variant: 'visual' | 'cont
   )
 
   return (
-    <section className="py-20">
+    // Home : fond gris clair autour du bloc (Figma 301:11688)
+    <section className={variant === 'visual' ? 'bg-surface py-20' : 'py-20'}>
       <div className="container-us relative flex items-center gap-20 overflow-hidden rounded-[32px] bg-brand p-20">
         {variant === 'visual' ? (
           <>

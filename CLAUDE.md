@@ -13,13 +13,13 @@
 ## Parcours (écrans)
 | Route | Écran | Figma node |
 |---|---|---|
-| `/` | Home | `145:583` |
-| `/reunions` | Liste des espaces (Réserver une salle) | `223:3488` |
-| `/espaces/auteuil` | Fiche salle · Auteuil (sélection + récap) | `230:6351` |
-| `/reservation` | Tunnel « Confirmer et réserver » (4 étapes) | `256:2901` (étape 1 seulement) |
+| `/` | Home | `301:11453` |
+| `/reunions` | Liste des espaces (Réserver une salle) | `301:9601` |
+| `/espaces/auteuil` | Fiche salle · Auteuil (sélection + récap) | `301:9706` |
+| `/reservation` | Tunnel « Confirmer et réserver » (4 étapes) | `301:9870` (étape 1 seulement) |
 | `/confirmation` | « Votre espace est réservé » | *pas dans Figma* |
 
-Figma : fichier `GLg9X14W36kMnMgti7DjcG` (Urban Station)
+Figma : fichier `GLg9X14W36kMnMgti7DjcG` (Urban Station). Maquettes à jour : section `306:8660` (v2, 18/12/2026). Header : composant `203:2338` (+ variante transparente `301:9690`).
 - Design System : page `11:147` · Foundations (tokens, couleurs, typo) : page `0:1` · Hi-Fi : page `10:2329`
 - Lien : `https://www.figma.com/design/GLg9X14W36kMnMgti7DjcG/Urban-Station?node-id=<id avec tiret>`
 
@@ -85,9 +85,8 @@ Noter ici au fil de l'eau les décisions de DA validées et les écarts avec Fig
 - Symboles Icon des lieux (Home « Neuf lieux ») : seuls 5 symboles sont exportés (`public/images/brand/symbole-icon-*.svg`), les autres lieux réutilisent l'un d'eux.
 - Pastilles de ligne de métro : dessinées en CSS (`MetroLine` dans `ui.tsx`), pas les SVG officiels.
 - Décorations sur la photo Auteuil (Home, carte éditoriale M) : non reprises.
-- Section « Que voulez-vous faire » : fond sombre (maquette Home) alors que le composant Figma 203:2871 est sur fond clair avec option active en Brand-Subtle.
 - Les textes des accordéons « Notre équipe » (sauf Chargé(e) d'affaires) sont inventés.
-- Header (263:11735) : menu « Nos espaces » ouvert au survol de « Réunions & évènements » ; les 4 cartes mènent toutes à la fiche Auteuil, « Bureaux » et « Gestion locatif » ne mènent nulle part.
+- Header (203:2338) : version transparente sur la page liste seulement, elle repasse en claire au défilement ou à l'ouverture du menu. Menu « Nos espaces » ouvert au survol de « Réunions & évènements » ; les 4 cartes mènent toutes à la fiche Auteuil, « Bureaux » et « Gestion locatif » ne mènent nulle part.
 - Tunnel de réservation : seule l'étape 1 est dans Figma (256:2901). Étapes 2 (services), 3 (coordonnées), 4 (paiement) et l'écran « Votre espace est réservé » sont dessinés sur son modèle, contenus inventés (le site de référence n'affiche rien sans réservation en cours).
 - Le tunnel réserve l'Espace Centenaire (comme Figma) alors que la fiche est celle d'Auteuil.
 - Modales de la barre de recherche (calendrier, créneau, effectif, lieu) : absentes de Figma, dessinées avec les tokens du DS.
@@ -96,4 +95,4 @@ Noter ici au fil de l'eau les décisions de DA validées et les écarts avec Fig
 - Les SVG exportés de Figma peuvent contenir un fond `#DDDDDD` et des calques « Cleaning (en cours) » : les retirer avant usage.
 
 ### Journal DA
-- *(vide)*
+- 18/12/2026 · v2 Figma : « Que voulez-vous faire » en grille de 4 cartes photo ; « Plan des lieux » sur fond rouge (red-500) ; fond gris (surface) autour de « Vous ne trouvez pas ? » sur la Home ; intro de la liste sur photo avec header transparent ; « L’histoire du lieu » (fond orange-200) sur la fiche ; liens du header en bleu marque.

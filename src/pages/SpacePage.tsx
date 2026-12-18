@@ -1,7 +1,7 @@
 /* Fiche salle · Auteuil (Figma 230:6351) */
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import {
+import { Link, useNavigate } from 'react-router-dom'
+import { ArrowRight,
   Accessibility, Check, ChevronDown, Clock, Coffee, Headset, Info, MapPin, Moon, PartyPopper, Projector,
   Sofa, Sun, Sunrise, UserRound, Users, UtensilsCrossed, Wifi,
 } from 'lucide-react'
@@ -175,17 +175,35 @@ export default function SpacePage() {
         </div>
       </section>
 
-      {/* ---------- Le lieu ---------- */}
-      <section className="py-20">
-        <div className="container-us relative flex h-[480px] items-center gap-20 overflow-hidden rounded-[32px] bg-accent p-20">
-          <img src="/images/deco/le-lieu-s3.svg" alt="" className="pointer-events-none absolute left-0 top-[28px] h-[452px] w-[518px]" />
-          <img src="/images/visuals/le-lieu-auteuil.png" alt="" className="relative h-[320px] w-[480px] rounded-2xl object-cover" />
-          <div className="relative flex min-w-0 flex-1 flex-col gap-8 text-fg-inverted">
-            <div className="flex flex-col gap-4">
-              <img src="/images/deco/le-lieu-titre.svg" alt="Le lieu" className="h-14 w-[560px] max-w-none" />
-              <p className="t-lg">Une sous-station électrique de 1912, façade classée Monument Historique, nef de briques et de verrières, à deux minutes de la ligne 9. Pour un lancement, un dîner ou un tournage qui doit ressembler à quelque chose : ici, le lieu fait la moitié du travail.</p>
+      {/* ---------- L'histoire du lieu (Figma 301:9840) ---------- */}
+      <section className="py-16">
+        <div className="container-us flex flex-col gap-10 rounded-[32px] bg-[var(--color-orange-200)] p-20">
+          <div className="flex items-start justify-between text-fg-brand">
+            <div className="flex flex-col gap-2">
+              <h2 className="h2">L’histoire du lieu</h2>
+              <p className="t-lg w-[563px]">Cet espace est situé dans notre lieu : Auteuil Michel-Ange. En 1912, cette sous-station alimentait le métro parisien, sa nef de briques et de verrières accueille aujourd’hui vos événements.</p>
             </div>
-            <div><Button variant="on-dark" arrow>Découvrir Auteuil Michel-Ange</Button></div>
+            <Link to="#" className="t-md-medium flex h-10 shrink-0 items-center gap-2 rounded-full bg-default px-4 text-fg transition-shadow hover:shadow-raised">Découvrir le lieu<ArrowRight size={20} /></Link>
+          </div>
+          <div className="grid grid-cols-3 gap-6">
+            <div className="relative col-span-2 overflow-hidden rounded-2xl bg-brand">
+              <img src="/images/histoire/auteuil-1912.jpg" alt="" className="absolute inset-0 size-full object-cover" />
+              <div className="relative h-full bg-gradient-to-l from-black/0 to-black/40 p-8">
+                <p className="h3 w-[300px] text-fg-inverted">En 1912, cette sous-station alimentait le métro</p>
+              </div>
+            </div>
+            <div className="relative flex aspect-square flex-col justify-end overflow-hidden rounded-2xl bg-brand">
+              <img src="/images/histoire/auteuil-facade.jpg" alt="" className="absolute inset-0 size-full object-cover" />
+              <div className="relative bg-[linear-gradient(to_bottom,transparent,color-mix(in_srgb,var(--background-brand)_80%,transparent)_50%)] px-8 pb-8 pt-14">
+                <p className="h3 text-fg-inverted">Sa façade est classée Monument Historique</p>
+              </div>
+            </div>
+            <img src="/images/histoire/auteuil-nef.jpg" alt="" className="aspect-square size-full rounded-2xl object-cover" />
+            <div className="flex aspect-square flex-col justify-between rounded-2xl bg-brand p-8 text-fg-inverted">
+              <p className="h1">1986</p>
+              <p className="h3">La nef sous les charpentes sont d’inspiration Eiffel</p>
+            </div>
+            <img src="/images/histoire/symbole-tulipe.svg" alt="" className="aspect-square w-full" />
           </div>
         </div>
       </section>

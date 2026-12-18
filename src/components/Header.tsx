@@ -1,4 +1,6 @@
-/* Header (Figma 263:11735) : identique sur toutes les pages, fixe en haut de l'écran (sticky, 72 px).
+/* Header (Figma 203:2338) : fixe en haut de l'écran (72 px).
+   tone="transparent" (Figma 301:9690) : posé sur une photo (page liste), texte blanc ;
+   il repasse en version claire dès qu'on fait défiler.
    « Réunions & évènements » ouvre le menu « Nos espaces » (267:12208) au survol. */
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
@@ -12,12 +14,13 @@ const SPACES = [
   { label: 'Station K', image: M + 'menu-station-k.jpg' },
 ]
 
-/* Triangle (Symbole Icon 12 px) : pointe vers le haut quand le menu est ouvert */
-const Caret = ({ open }: { open: boolean }) =>
-  open ? <img src={M + 'triangle-haut.svg'} alt="" width={12} height={12} className="size-3" />
-       : <img src={M + 'triangle-bas.svg'} alt="" width={12} height={12} className="size-3 -scale-y-100" />
+/* Triangle (Symbole Icon 10 px) : pointe vers le bas, vers le haut quand le menu est ouvert */
+const Caret = ({ open, dark }: { open: boolean; dark: boolean }) => (
+  <img src={M + (dark ? 'triangle-blanc.svg' : 'triangle-bleu.svg')} alt="" width={10} height={10}
+    className={cx('size-2.5 transition-transform duration-200', !open && '-scale-y-100')} />
+)
 
-export default function Header() {
+export default function Header({ tone = 'light' }: { tone?: 'light' | 'transparent' }) {
   const [open, setOpen] = useState(false)
   const timer = useRef<number>(undefined)
   const { pathname } = useLocation()
@@ -39,16 +42,23 @@ export default function Header() {
   const show = () => { window.clearTimeout(timer.current); setOpen(true) }
   const hide = () => { timer.current = window.setTimeout(() => setOpen(false), 120) }
 
+  const dark = tone === 'transparent' && !scrolled && !open
+  const link = cx('t-md-medium flex items-center gap-1 transition-colors', dark ? 'text-fg-inverted hover:text-fg-inverted-secondary' : 'text-fg-brand hover:text-fg')
+
   return (
-    <header className={cx('sticky top-0 z-50 bg-default py-4 transition-shadow duration-200', scrolled && 'shadow-raised')}>
-      <div className="container-us flex items-center justify-between">
+    <header className={cx('top-0 z-50 py-4 transition-[background-color,box-shadow] duration-200',
+      tone === 'transparent' ? 'fixed inset-x-0' : 'sticky',
+      dark ? 'bg-transparent' : 'bg-default', scrolled && 'shadow-raised')}>
+      {/* Version transparente : léger voile bleu en haut pour la lisibilité (Figma 301:9690) */}
+      <div className={cx('pointer-events-none absolute inset-0 bg-gradient-to-b from-brand/50 to-transparent transition-opacity duration-200', dark ? 'opacity-100' : 'opacity-0')} />
+      <div className="container-us relative flex items-center justify-between">
         <div className="flex items-center gap-10">
-          <Link to="/"><img src="/images/brand/logo-positive.svg" alt="Urban Station" className="h-10 w-[91px]" /></Link>
+          <Link to="/"><img src={dark ? '/images/brand/logo-reversed.svg' : '/images/brand/logo-positive.svg'} alt="Urban Station" className="h-10 w-[91px]" /></Link>
           <nav className="relative flex items-center gap-6">
             <div onMouseEnter={show} onMouseLeave={hide}>
               <Link to="/reunions" onFocus={show} aria-expanded={open}
-                className={cx('t-md-medium flex items-center gap-1 transition-colors', open ? 'text-fg-brand' : 'text-fg hover:text-fg-brand')}>
-                Réunions &amp; évènements<Caret open={open} />
+                className={link}>
+                Réunions &amp; évènements<Caret open={open} dark={dark} />
               </Link>
 
               {/* ---------- Menu « Nos espaces » ---------- */}
@@ -80,12 +90,12 @@ export default function Header() {
                 </div>
               </div>
             </div>
-            <Link to="#" className="t-md-medium flex items-center gap-1 text-fg hover:text-fg-brand">Bureaux<Caret open={false} /></Link>
-            <Link to="#" className="t-md-medium text-fg hover:text-fg-brand">Gestion locatif</Link>
+            <Link to="#" className={link}>Bureaux<Caret open={false} dark={dark} /></Link>
+            <Link to="#" className={link}>Gestion locatif</Link>
           </nav>
         </div>
         <div className="flex items-center gap-4">
-          <Button variant="secondary">Nous contacter</Button>
+          <Button variant={dark ? 'on-dark' : 'secondary'}>Nous contacter</Button>
           <img src="/images/people/malik.png" alt="" className="size-10 rounded-full object-cover" />
         </div>
       </div>

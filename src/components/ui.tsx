@@ -118,13 +118,15 @@ export function Stepper({ label, value, onChange, min = 1, max = 999 }: { label?
 }
 
 /* ---------- Fil d'Ariane ---------- */
-export function Breadcrumb({ items }: { items: { label: string; to?: string }[] }) {
+/* dark : posé sur une photo ou un fond foncé (texte blanc) */
+export function Breadcrumb({ items, dark }: { items: { label: string; to?: string }[]; dark?: boolean }) {
+  const text = dark ? 't-sm text-fg-inverted' : 't-sm text-fg'
   return (
     <nav className="flex items-center gap-2">
       {items.map((it, i) => (
         <span key={i} className="flex items-center gap-2">
-          {i > 0 && <img src="/images/brand/breadcrumb-sep.svg" alt="" className="h-1 w-3" />}
-          {it.to ? <Link to={it.to} className="t-sm text-fg hover:text-fg-brand">{it.label}</Link> : <span className="t-sm text-fg">{it.label}</span>}
+          {i > 0 && <img src={dark ? '/images/brand/breadcrumb-sep-blanc.svg' : '/images/brand/breadcrumb-sep.svg'} alt="" className="h-1 w-3" />}
+          {it.to ? <Link to={it.to} className={cx(text, dark ? 'hover:text-fg-inverted-secondary' : 'hover:text-fg-brand')}>{it.label}</Link> : <span className={text}>{it.label}</span>}
         </span>
       ))}
     </nav>

@@ -1,12 +1,13 @@
-/* Home (Figma 145:583) */
+/* Home (Figma 301:11453) */
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Calendar, ChevronDown, ChevronUp, MapPin } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, MapPin } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import SearchBar from '../components/SearchBar'
 import CallbackSection from '../components/CallbackSection'
 import HeroDeco from '../components/HeroDeco'
-import { Badge, Button, InfoRow, MetroLine, Stepper, SymbolIcon, TagMetro, cx, type SymbolName } from '../components/ui'
+import { Badge, Button, InfoRow, MetroLine, SymbolIcon, TagMetro, cx, type SymbolName } from '../components/ui'
 
 const pin = <MapPin size={18} className="shrink-0 text-fg-secondary" />
 
@@ -111,66 +112,35 @@ function Testimonials() {
   )
 }
 
-/* ---------------- Que voulez-vous faire ? (fond sombre) ---------------- */
+/* ---------------- Que voulez-vous faire ? (fond sombre, Figma 301:11587) ---------------- */
 function WhatToDo() {
-  // Variantes du composant Figma « Que voulez-vous faire » (203:2871) : propriété Choix
-  const options: { label: string; icon: SymbolName; image: string; field: string; placeholder: string; pin?: boolean; counter: string; count: number; cta: string; to: string }[] = [
-    { label: 'Réserver un espace de réunion', icon: 'reunion', image: 'qvvf-reunion.png', field: 'Quand', placeholder: 'Choisir un jour', counter: 'Personnes', count: 10, cta: 'Chercher un créneau', to: '/reunions' },
-    { label: 'Organiser un événement', icon: 'evenement', image: 'qvvf-evenement.png', field: 'Quand', placeholder: 'Choisir une date', counter: 'Invités', count: 50, cta: 'Organiser un événement', to: '/reunions' },
-    { label: 'Installer mes équipes', icon: 'equipes', image: 'qvvf-equipes.png', field: 'Emménagement', placeholder: 'Choisir une date', counter: 'Postes', count: 10, cta: 'Trouver des bureaux', to: '#' },
-    { label: 'Confier la gestion d’un lieu', icon: 'gestion', image: 'qvvf-gestion.png', field: 'Adresse du lieu', placeholder: 'Saisir une adresse', pin: true, counter: 'Surface en m²', count: 500, cta: 'Être rappelé', to: '#' },
+  // Grille de 4 cartes photo : une grande à gauche, une large en haut à droite, deux petites dessous
+  const cards: { label: string; lines?: [string, string]; image: string; to: string; area: string; band: string; text: string; icon?: string; arrow: string }[] = [
+    { label: 'Réserver un espace de réunion', image: 'qvvf-carte-reunion.jpg', to: '/reunions', area: 'col-span-2 row-span-2', band: 'bg-[var(--illustration-blue-dark)]', text: 'text-fg-inverted', icon: 'symbole-icon-reunion-48.svg', arrow: 'text-fg-inverted' },
+    { label: 'Organiser un événement', image: 'qvvf-carte-evenement.jpg', to: '/reunions', area: 'col-span-2', band: 'bg-[var(--color-brand-jade)]', text: 'text-fg-inverted', icon: 'symbole-icon-evenement-48.svg', arrow: 'text-fg-inverted' },
+    { label: 'Installer mes équipes', lines: ['Installer', 'mes équipes'], image: 'qvvf-carte-equipes.jpg', to: '#', area: '', band: 'bg-[var(--illustration-orange)]', text: 'text-fg-brand', arrow: 'text-fg-brand' },
+    { label: 'Confier la gestion d’un lieu', lines: ['Confier la gestion', 'd’un lieu'], image: 'qvvf-carte-gestion.jpg', to: '#', area: '', band: 'bg-[var(--illustration-blue-dark)]', text: 'text-fg-inverted', arrow: 'text-fg-inverted' },
   ]
-  const [active, setActive] = useState(0)
-  const [counts, setCounts] = useState(options.map((o) => o.count))
-  const o = options[active]
   return (
     <section className="bg-inverted py-20">
       <div className="container-us flex flex-col gap-10">
-        <div className="flex items-end justify-between">
-          <h2 className="h2 text-fg-brand-on-dark">Que voulez-vous faire ?</h2>
-          <p className="t-lg w-[400px] text-right text-separator">Quatre besoins, quatre promesses différentes. Chacun commence ici, pas après un formulaire.</p>
+        <div className="flex items-end justify-between text-fg-inverted">
+          <h2 className="h2">Que voulez-vous faire ?</h2>
+          <p className="t-lg w-[400px] text-right">Quatre besoins, quatre promesses différentes. Chacun commence ici, pas après un formulaire.</p>
         </div>
-        <div className="flex gap-4">
-          <div className="flex flex-1 flex-col">
-            {options.map((opt, i) => (
-              <button
-                key={opt.label}
-                onClick={() => setActive(i)}
-                className={cx(
-                  // bordure toujours présente (1 px) : seule sa couleur change, la hauteur reste fixe
-                  'flex items-center gap-4 rounded-2xl border-t p-8 text-left transition-colors',
-                  i === active ? 'bg-brand' : 'hover:bg-white/5',
-                  i > 0 && i !== active && i - 1 !== active ? 'border-brand' : 'border-transparent',
-                )}
-              >
-                <SymbolIcon name={opt.icon} size={32} />
-                <span className={cx('h3', i === active ? 'text-fg-brand-on-dark' : 'text-fg-tertiary')}>{opt.label}</span>
-              </button>
-            ))}
-          </div>
-          <div className="relative flex flex-1 items-center justify-center overflow-hidden rounded-2xl py-6">
-            {options.map((opt, i) => (
-              <img key={opt.image} src={`/images/photos/${opt.image}`} alt="" className={cx('absolute inset-0 size-full object-cover transition-opacity duration-300', i === active ? 'opacity-100' : 'opacity-0')} />
-            ))}
-            <div className="absolute left-[-69px] top-[274px] flex h-[60px] w-[698px] items-center justify-center">
-              <img src="/images/deco/qvvf-ligne.svg" alt="" className="h-[698px] w-[60px] max-w-none -rotate-90 -scale-y-100" />
-            </div>
-            <img src="/images/deco/qvvf-courbe.svg" alt="" className="absolute left-[518px] top-[calc(50%-82px)] size-[78px] -translate-y-1/2 rotate-180" />
-            <img src="/images/deco/qvvf-trait.svg" alt="" className="absolute left-[561px] top-[calc(50%-47px)] h-4 w-[119.5px] -translate-y-1/2" />
-            <img src="/images/deco/qvvf-symbole.svg" alt="" className="absolute left-[489px] top-[calc(50%-149px)] size-16 -translate-y-1/2" />
-            <div className="relative flex w-[320px] flex-col gap-4 rounded-3xl bg-default p-6 shadow-raised">
-              <p className="t-xl text-fg">{o.label}</p>
-              <div className="flex flex-col gap-1">
-                <span className="caption pl-4 text-fg-secondary">{o.field}</span>
-                <div className="flex min-h-11 items-center justify-between gap-2 rounded-full border border-line px-4">
-                  <span className="t-md-medium text-fg-tertiary">{o.placeholder}</span>
-                  {o.pin ? <MapPin size={16} className="text-fg-secondary" /> : <Calendar size={16} className="text-fg-secondary" />}
-                </div>
+        <div className="grid h-[640px] grid-cols-4 grid-rows-2 gap-4">
+          {cards.map((c) => (
+            <Link key={c.label} to={c.to} className={cx('group flex flex-col overflow-hidden rounded-2xl bg-default', c.area)}>
+              <div className="relative min-h-0 flex-1 overflow-hidden">
+                <img src={`/images/photos/${c.image}`} alt="" className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
               </div>
-              <Stepper label={o.counter} value={counts[active]} onChange={(v) => setCounts((c) => c.map((x, j) => (j === active ? v : x)))} max={o.pin ? 99999 : 999} />
-              <Button size="lg" arrow to={o.to} className="w-full">{o.cta}</Button>
-            </div>
-          </div>
+              <div className={cx('flex items-center gap-4 p-6', c.band)}>
+                {c.icon && <img src={`/images/brand/${c.icon}`} alt="" width={48} height={48} className="size-12 shrink-0" />}
+                <span className={cx('h3 flex-1', c.text)}>{c.lines ? <>{c.lines[0]}<br />{c.lines[1]}</> : c.label}</span>
+                <ArrowRight size={24} className={cx('shrink-0 self-end transition-transform duration-200 group-hover:translate-x-1', c.arrow)} />
+              </div>
+            </Link>
+          ))}
         </div>
       </div>
     </section>
@@ -272,7 +242,7 @@ function Events() {
   )
 }
 
-/* ---------------- Plan des lieux (fond jaune, carrousel) ---------------- */
+/* ---------------- Plan des lieux (fond rouge, carrousel · Figma 301:11662) ---------------- */
 function MapSection() {
   const places = [
     { name: 'Bureaux Daumesnil', tags: ['Bureaux'], image: '/images/photos/daumesnil-reunion.jpg', area: ['Daumesnil', 'Paris 12e'], metro: ['6', 'Daumesnil', '2 min à pied'] },
@@ -338,15 +308,15 @@ function MapSection() {
   }
 
   return (
-    <section className="overflow-hidden bg-highlight py-20">
+    <section className="overflow-hidden bg-[var(--color-red-500)] py-20">
       <div className="flex flex-col gap-8">
         <div className="mx-auto flex w-[800px] flex-col gap-2 text-center">
-          <h2 className="h2 text-fg-brand">Quatre arrondissements,<br />neuf lignes de métro, quatre RER</h2>
-          <p className="t-lg text-fg-secondary">Une sous-station électrique de 1912, une rame de métro de 1910, un ancien dépôt d’autobus : Urban Station réhabilite le patrimoine de la RATP et le rouvre à Paris.</p>
+          <h2 className="h2 text-fg-inverted">Quatre arrondissements,<br />neuf lignes de métro, quatre RER</h2>
+          <p className="t-lg text-fg-inverted-secondary">Une sous-station électrique de 1912, une rame de métro de 1910, un ancien dépôt d’autobus : Urban Station réhabilite le patrimoine de la RATP et le rouvre à Paris.</p>
         </div>
         <div className="relative">
           {/* Ligne de métro (fixe, pleine largeur) */}
-          <div className="absolute inset-x-0 top-[429px] h-3 bg-[var(--illustration-orange)]" />
+          <div className="absolute inset-x-0 top-[429px] h-3 rounded-3xl bg-[var(--illustration-pink)]" />
           <div
             ref={track}
             onScroll={onScroll}
@@ -372,7 +342,7 @@ function MapSection() {
                     </div>
                   </div>
                 </article>
-                <span className="relative z-10 size-6 rounded-full border-[3px] border-[var(--illustration-orange)] bg-default" />
+                <span className="relative z-10 size-6 rounded-full border-4 border-[var(--illustration-pink)] bg-default" />
               </div>
             ))}
           </div>
