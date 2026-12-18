@@ -71,7 +71,8 @@ img { display: block; }
 .hero-spin { animation-name: hero-spin; animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
 .hero-pop { animation-name: hero-pop; }
 .hero-bob { animation-name: hero-bob; }
-@keyframes hero-draw { to { stroke-dashoffset: 0; } }
+/* opacity : avant le départ, l'extrémité arrondie (stroke-linecap: round) d'un tracé vide reste visible sous forme de point */
+@keyframes hero-draw { from { opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
 @keyframes hero-wiggle { 0%, 100% { rotate: 0deg; } 30% { rotate: -14deg; } 60% { rotate: 8deg; } 80% { rotate: -3deg; } }
 @keyframes hero-spin { from { rotate: 0deg; } to { rotate: 90deg; } }
 @keyframes hero-pop { 0%, 100% { scale: 1; } 40% { scale: 1.18; } 70% { scale: 0.96; } }
