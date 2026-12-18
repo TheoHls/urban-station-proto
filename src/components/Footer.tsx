@@ -1,6 +1,7 @@
 /* Footer (Figma 203:2484) : identique sur toutes les pages */
 import { Mail, Phone } from 'lucide-react'
 import { Point, TagMetro } from './ui'
+import { FooterDeco } from './HeroDeco'
 
 const GUIDES = ['Espaces de réunion', 'Lieux événementiels', 'Bureaux opérés', 'Hospitality management']
 const RESERVER = [...GUIDES, 'Espace client', 'Espace partenaires']
@@ -51,7 +52,7 @@ export default function Footer() {
         <div className="flex-1"><Col title="Urban Station" items={US} /></div>
       </div>
 
-      <img src="/images/deco/footer-band.svg" alt="" className="relative w-full" />
+      <FooterDeco className="relative w-full" />
 
       <div className="container-us relative flex items-center justify-between py-10">
         <span className="t-sm text-fg-inverted">© 2026 Urban Station, RATP Real Estate</span>

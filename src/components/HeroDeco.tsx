@@ -93,16 +93,22 @@ export default function HeroDeco() {
    Tracés repris de l'export Figma (ancien testimonials.svg), orientés du bord vers le Symbole. */
 const thick = { ...line, strokeWidth: 8 }
 
-export function TestimonialsDeco({ className }: { className?: string }) {
+/* Devient vrai (une seule fois) quand l'élément est visible à 60 % */
+function useInView() {
   const ref = useRef<SVGSVGElement>(null)
-  const [play, setPlay] = useState(false)
+  const [seen, setSeen] = useState(false)
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setPlay(true); io.disconnect() } }, { threshold: 0.6 })
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect() } }, { threshold: 0.6 })
     io.observe(el)
     return () => io.disconnect()
   }, [])
+  return [ref, seen] as const
+}
+
+export function TestimonialsDeco({ className }: { className?: string }) {
+  const [ref, play] = useInView()
   const yellow = 'M-9 4H25.5547C36.6004 4 45.5547 12.9543 45.5547 24V40.5547C45.5547 50.7418 53.813 59 64 59'
   const jade = 'M-9 114H124C135.046 114 144 105.046 144 94V88'
   const blue = 'M297 114H280.964C269.919 114 260.964 105.046 260.964 94V79C260.964 67.9543 252.01 59 240.964 59H224'
@@ -126,6 +132,52 @@ export function TestimonialsDeco({ className }: { className?: string }) {
           </Rider>
           <Rider track={`${blue}H192`} end={[192, 59]} d={0.3} settle="spin">
             <path transform="translate(-192 -59)" fill="var(--illustration-blue)" d="M192.001 37.0511C198.055 43.1056 198.06 52.9191 192.018 58.9808C198.079 52.9378 207.893 52.945 213.948 59.0004C207.893 65.0545 198.08 65.0607 192.019 59.0189C198.061 65.0806 198.055 74.8938 192.001 80.9486C185.94 74.888 185.939 65.0606 192 59.0004C185.938 65.0605 176.112 65.0606 170.051 59.0004C176.112 52.939 185.938 52.9395 192 59.0004V58.9984C185.94 52.9381 185.94 43.111 192.001 37.0511Z" />
+          </Rider>
+        </>
+      )}
+    </svg>
+  )
+}
+
+/* ---------- Bandeau du footer (Figma 203:2371, ancien footer-band.svg) ----------
+   Même animation, lancée quand le bandeau apparaît. Chaque ligne se trace vers son Symbole :
+   rouge/rose depuis le bord gauche, vert et jaune depuis le centre, bleu depuis le bord droit. */
+export function FooterDeco({ className }: { className?: string }) {
+  const [ref, play] = useInView()
+  const red = 'M0 25.5H96.1749C105.702 25.5 113.425 33.2231 113.425 42.75C113.425 52.2769 121.148 60 130.675 60H224'
+  const pink = 'M0 94.5H96.1749C105.702 94.5 113.425 86.7769 113.425 77.25C113.425 67.7231 121.148 60 130.675 60H224'
+  const jade = 'M720 94.5H626.675C617.148 94.5 609.425 86.7769 609.425 77.25C609.425 67.7231 601.702 60 592.175 60H496'
+  const yellow = 'M720 94.5H870.151C879.678 94.5 887.401 86.7769 887.401 77.25C887.401 67.7231 895.124 60 904.651 60H944'
+  const blue = 'M1440 94.5H1346.67C1337.15 94.5 1329.42 86.7769 1329.42 77.25C1329.42 67.7231 1321.7 60 1312.17 60H1216'
+  const w = (n: number) => ({ ...line, strokeWidth: n })
+  return (
+    <svg ref={ref} viewBox="0 0 1440 120" fill="none" overflow="visible" className={className}>
+      <rect width="1440" height="120" fill="var(--background-inverted)" />
+      {play && (
+        <>
+          <path d={pink} stroke="var(--illustration-pink)" {...w(12)} style={delay(0)} />
+          <path d={red} stroke="var(--illustration-red)" {...w(24)} style={delay(0)} />
+          <path d={jade} stroke="var(--illustration-jade)" {...w(12)} style={delay(0.15)} />
+          <path d={yellow} stroke="var(--illustration-orange)" {...w(24)} style={delay(0.15)} />
+          <path d={blue} stroke="var(--illustration-blue)" {...w(24)} style={delay(0.3)} />
+          <Rider track={`${red}H300`} end={[300, 60]} d={0} settle="wiggle">
+            <path transform="translate(-300 -60)" fill="var(--illustration-red)" d="M342.638 59.6787V17.6846C319.309 17.6846 300.366 36.4162 299.999 59.6604C299.633 36.4162 280.69 17.6846 257.361 17.6846V60.3396H257.376C257.744 83.5724 276.667 102.296 299.983 102.315H300.015C323.331 102.296 342.256 83.5724 342.622 60.3396H342.638V59.6787Z" />
+          </Rider>
+          <Rider track={`${jade}H420`} end={[420, 60]} d={0.15} settle="pop">
+            <g transform="translate(-420 -60)" fill="var(--illustration-jade)">
+              <path d="M410.222 15.1951C401.303 27.7955 396.057 43.1687 396.057 59.7458C396.057 76.5468 401.449 92.1098 410.588 104.804H386.711C379.666 91.3148 375.676 75.9882 375.676 59.7458C375.676 43.7079 379.561 28.561 386.44 15.1951H410.222Z" />
+              <path d="M464.323 22.2434C446.414 25.3261 432.744 40.9685 432.744 59.7434C432.744 78.5215 446.414 94.162 464.323 97.2458V104.804H433.632C420.65 94.0777 412.363 77.8605 412.363 59.7434C412.363 41.9115 420.396 25.9219 433.029 15.1951H464.323V22.2434Z" />
+              <path d="M464.323 78.5349C455.616 76.717 449.055 68.9833 449.055 59.7458C449.055 50.5059 455.616 42.7724 464.323 40.9543V78.5349Z" />
+            </g>
+          </Rider>
+          <Rider track={`${yellow}H1020`} end={[1020, 59]} d={0.15} settle="bob">
+            <g transform="translate(-1020 -59)" fill="var(--illustration-orange)">
+              <path d="M1062.73 88.4165C1043.09 108.063 1011.23 108.064 991.585 88.4165C971.939 68.7704 971.939 36.9153 991.585 17.2691L1062.73 88.4165Z" />
+              <path d="M1027.16 23.0259C1035.39 14.7913 1048.74 14.7913 1056.98 23.0259C1065.21 31.2604 1065.21 44.6084 1056.98 52.8428C1048.74 61.0773 1035.39 61.0773 1027.16 52.8428C1018.93 44.6085 1018.93 31.2603 1027.16 23.0259Z" />
+            </g>
+          </Rider>
+          <Rider track={`${blue}H1140`} end={[1140, 60]} d={0.3} settle="spin">
+            <path transform="translate(-1140 -60)" fill="var(--illustration-blue)" d="M1140 5.12793C1155.14 20.2641 1155.15 44.7979 1140.04 59.9521C1155.2 44.8446 1179.73 44.8626 1194.87 60.001C1179.73 75.1363 1155.2 75.1518 1140.05 60.0474C1155.15 75.2017 1155.14 99.7346 1140 114.872C1124.85 99.7202 1124.85 75.1516 1140 60.001C1124.85 75.1512 1100.28 75.1515 1085.13 60.001C1100.28 44.8476 1124.85 44.8489 1140 60.001V59.9961C1124.85 44.8453 1124.85 20.2777 1140 5.12793Z" />
           </Rider>
         </>
       )}
