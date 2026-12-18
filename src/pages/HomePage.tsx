@@ -287,6 +287,30 @@ function MapSection() {
     // Au chargement, on centre « Urban Station Bastille » (3e carte, comme dans Figma)
     if (track.current) track.current.scrollLeft = STEP * (N + 2)
   }, [N, STEP])
+  // TEST · Jauge : la ligne part grise ; quand la section arrive à l'écran elle se remplit en rose de gauche à droite,
+  // et chaque carte (+ son point) apparaît au moment où le rose passe sous elle. Une seule fois.
+  const FILL = 1.4 // s
+  const section = useRef<HTMLElement>(null)
+  const [lit, setLit] = useState(false)
+  useEffect(() => {
+    const sec = section.current, el = track.current
+    if (!sec || !el) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setLit(true); return }
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      io.disconnect()
+      // Délai de chaque carte = moment où le remplissage (linéaire) atteint son centre à l'écran
+      for (const c of Array.from(el.children) as HTMLElement[]) {
+        const r = c.getBoundingClientRect()
+        const f = Math.min(Math.max((r.left + r.width / 2) / window.innerWidth, 0), 1)
+        c.style.setProperty('--d', `${(f * FILL).toFixed(2)}s`)
+      }
+      setLit(true)
+    }, { threshold: 0.5 })
+    io.observe(sec)
+    return () => io.disconnect()
+  }, [])
+
   const go = (dir: 1 | -1) => {
     const el = track.current
     if (el) el.scrollTo({ left: (Math.round(el.scrollLeft / STEP) + dir) * STEP, behavior: 'smooth' })
@@ -314,15 +338,17 @@ function MapSection() {
   }
 
   return (
-    <section className="overflow-hidden bg-[var(--color-red-500)] py-20">
+    <section ref={section} className="overflow-hidden bg-[var(--color-red-500)] py-20">
       <div className="flex flex-col gap-8">
         <div className="mx-auto flex w-[800px] flex-col gap-2 text-center">
           <h2 className="h2 text-fg-inverted">Quatre arrondissements,<br />neuf lignes de métro, quatre RER</h2>
           <p className="t-lg text-fg-inverted-secondary">Une sous-station électrique de 1912, une rame de métro de 1910, un ancien dépôt d’autobus : Urban Station réhabilite le patrimoine de la RATP et le rouvre à Paris.</p>
         </div>
         <div className="relative">
-          {/* Ligne de métro (fixe, pleine largeur) */}
-          <div className="absolute inset-x-0 top-[429px] h-3 rounded-3xl bg-[var(--illustration-pink)]" />
+          {/* Ligne de métro (fixe, pleine largeur) : fond gris + jauge rose */}
+          <div className="absolute inset-x-0 top-[429px] h-3 overflow-hidden rounded-3xl bg-[var(--border-default)]">
+            <div className="size-full origin-left bg-[var(--illustration-pink)] ease-linear" style={{ transform: `scaleX(${lit ? 1 : 0})`, transition: `transform ${FILL}s linear` }} />
+          </div>
           <div
             ref={track}
             onScroll={onScroll}
@@ -335,7 +361,7 @@ function MapSection() {
           >
             {loop.map((p, i) => (
               <div key={i} className="flex shrink-0 snap-center flex-col items-center gap-4 pt-1 select-none" style={{ width: CARD }}>
-                <article className="flex h-[403px] w-full flex-col overflow-hidden rounded-3xl bg-default shadow-raised">
+                <article className={cx('flex h-[403px] w-full flex-col overflow-hidden rounded-3xl bg-default shadow-raised transition-[opacity,translate] duration-500 ease-out [transition-delay:var(--d,0s)]', !lit && 'translate-y-4 opacity-0')}>
                   <div className="relative h-[260px]">
                     <img src={p.image} alt="" draggable={false} className="size-full object-cover" />
                     <div className="absolute right-3 top-3 flex gap-1">{p.tags.map((t) => <Badge key={t} tone="outline">{t}</Badge>)}</div>
@@ -348,7 +374,7 @@ function MapSection() {
                     </div>
                   </div>
                 </article>
-                <span className="relative z-10 -my-0.5 size-7 rounded-full border-[6px] border-[var(--illustration-pink)] bg-default" />
+                <span className={cx('relative z-10 -my-0.5 size-7 rounded-full border-[6px] bg-default transition-colors duration-200 [transition-delay:var(--d,0s)]', lit ? 'border-[var(--illustration-pink)]' : 'border-[var(--border-default)]')} />
               </div>
             ))}
           </div>
