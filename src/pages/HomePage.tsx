@@ -6,7 +6,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import SearchBar from '../components/SearchBar'
 import CallbackSection from '../components/CallbackSection'
-import HeroDeco from '../components/HeroDeco'
+import HeroDeco, { TestimonialsDeco } from '../components/HeroDeco'
 import { Badge, Button, InfoRow, MetroLine, SymbolIcon, TagMetro, cx, type SymbolName } from '../components/ui'
 
 const pin = <MapPin size={18} className="shrink-0 text-fg-secondary" />
@@ -90,7 +90,7 @@ function Testimonials() {
         <div className="relative flex h-[576px] w-[288px] flex-col gap-2 overflow-hidden rounded-2xl border border-line bg-default p-8">
           <h2 className="h2 text-fg-brand">Ils ont réuni leurs équipes</h2>
           <p className="t-sm text-fg-secondary">Trois sessions, trois formats, trois façons de se servir des lieux.</p>
-          <img src="/images/deco/testimonials.svg" alt="" className="absolute left-0 top-[430px] h-[118px] w-[288px]" />
+          <TestimonialsDeco className="absolute left-0 top-[430px]" />
         </div>
         {items.map((t) => {
           const dark = !t.bg.includes('surface')

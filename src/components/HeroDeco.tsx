@@ -5,7 +5,7 @@
    À placer dans un parent `relative` qui a la largeur du conteneur (1200 px), aligné sur le haut de l'image.
    Animation au chargement (une seule fois, classes .hero-* dans index.css) : chaque ligne se trace depuis son
    extrémité, le Symbole roule le long de la ligne comme une rame puis s'installe avec un petit mouvement. */
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const CONTAINER = 1200
 const R = 17.91 // tangente de l'arrondi (rayon 40) des tracés Figma
@@ -22,12 +22,12 @@ function useGap() {
 }
 
 const line = { strokeWidth: 6, strokeLinecap: 'round' as const, fill: 'none', pathLength: 1, className: 'hero-line' }
-const delay = (d: number) => ({ '--d': `${d}s` }) as React.CSSProperties
+export const delay = (d: number) => ({ '--d': `${d}s` }) as React.CSSProperties
 
 /* Symbole qui roule sur `track` (tracé de la ligne prolongé jusqu'à son centre), puis fait `settle`.
    Déplacement en SVG natif (animateMotion) : fiable sur Safari comme sur Chrome. */
 const EASE = { calcMode: 'spline', keyTimes: '0;1', keySplines: '0.65 0 0.35 1', fill: 'freeze', dur: '1.2s' } as const
-function Rider({ track, end, d, settle, children }: { track: string; end: [number, number]; d: number; settle: string; children: React.ReactNode }) {
+export function Rider({ track, end, d, settle, children }: { track: string; end: [number, number]; d: number; settle: string; children: React.ReactNode }) {
   const still = useReducedMotion()
   if (still) return <g transform={`translate(${end[0]} ${end[1]})`}>{children}</g>
   return (
@@ -85,5 +85,48 @@ export default function HeroDeco() {
         </Rider>
       </svg>
     </>
+  )
+}
+
+/* ---------- Illustration de la carte « Ils ont réuni leurs équipes » (Figma 145:680) ----------
+   Même animation que le hero, lancée quand la carte apparaît à l'écran (une seule fois).
+   Tracés repris de l'export Figma (ancien testimonials.svg), orientés du bord vers le Symbole. */
+const thick = { ...line, strokeWidth: 8 }
+
+export function TestimonialsDeco({ className }: { className?: string }) {
+  const ref = useRef<SVGSVGElement>(null)
+  const [play, setPlay] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setPlay(true); io.disconnect() } }, { threshold: 0.6 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  const yellow = 'M-9 4H25.5547C36.6004 4 45.5547 12.9543 45.5547 24V40.5547C45.5547 50.7418 53.813 59 64 59'
+  const jade = 'M-9 114H124C135.046 114 144 105.046 144 94V88'
+  const blue = 'M297 114H280.964C269.919 114 260.964 105.046 260.964 94V79C260.964 67.9543 252.01 59 240.964 59H224'
+  return (
+    <svg ref={ref} width={288} height={118} viewBox="0 0 288 118" fill="none" className={className}>
+      {play && (
+        <>
+          <path d={yellow} stroke="var(--illustration-orange)" {...thick} style={delay(0)} />
+          <path d={jade} stroke="var(--illustration-jade)" {...thick} style={delay(0.15)} />
+          <path d={blue} stroke="var(--illustration-blue)" {...thick} style={delay(0.3)} />
+          <Rider track={`${yellow}H96`} end={[96, 59]} d={0} settle="pop">
+            <g transform="translate(-96 -59)" fill="var(--illustration-orange)">
+              <path d="M113.093 70.3666C105.234 78.2252 92.4924 78.2254 84.634 70.3666C76.7756 62.5082 76.7757 49.7661 84.634 41.9076L113.093 70.3666Z" />
+              <path d="M98.8635 44.2104C102.157 40.9165 107.498 40.9165 110.791 44.2104C114.084 47.5041 114.084 52.8434 110.791 56.1371C107.498 59.4309 102.157 59.4309 98.8635 56.1371C95.5705 52.8434 95.5705 47.5041 98.8635 44.2104Z" />
+            </g>
+          </Rider>
+          <Rider track={`${jade}V59`} end={[144, 59]} d={0.15} settle="wiggle">
+            <path transform="translate(-144 -59)" fill="var(--illustration-jade)" d="M161.056 58.8715V42.0739C151.724 42.0739 144.147 49.5665 144 58.8642C143.854 49.5665 136.277 42.0739 126.945 42.0739V59.1358H126.951C127.098 68.429 134.668 75.9185 143.994 75.9262H144.007C153.333 75.9185 160.903 68.429 161.05 59.1358H161.056V58.8715Z" />
+          </Rider>
+          <Rider track={`${blue}H192`} end={[192, 59]} d={0.3} settle="spin">
+            <path transform="translate(-192 -59)" fill="var(--illustration-blue)" d="M192.001 37.0511C198.055 43.1056 198.06 52.9191 192.018 58.9808C198.079 52.9378 207.893 52.945 213.948 59.0004C207.893 65.0545 198.08 65.0607 192.019 59.0189C198.061 65.0806 198.055 74.8938 192.001 80.9486C185.94 74.888 185.939 65.0606 192 59.0004C185.938 65.0605 176.112 65.0606 170.051 59.0004C176.112 52.939 185.938 52.9395 192 59.0004V58.9984C185.94 52.9381 185.94 43.111 192.001 37.0511Z" />
+          </Rider>
+        </>
+      )}
+    </svg>
   )
 }
