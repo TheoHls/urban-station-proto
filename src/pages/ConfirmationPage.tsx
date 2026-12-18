@@ -68,6 +68,8 @@ export default function ConfirmationPage() {
             <Button size="lg" to="/" arrow>Retour à l’accueil</Button>
           </div>
 
+          {/* Et maintenant ? + changements : blocs serrés (gap 16, Figma 307:13443) */}
+          <div className="flex flex-col gap-4">
           {/* Et maintenant ? */}
           <div className={`${card} flex flex-col gap-7 p-8`}>
             <h2 className="h3 text-fg-brand">Et maintenant ?</h2>
@@ -85,7 +87,7 @@ export default function ConfirmationPage() {
             </ol>
           </div>
 
-          <div className="flex items-stretch gap-6">
+          <div className="flex items-stretch gap-4">
             {/* Ce que vous pouvez encore changer */}
             <div className={`${card} flex flex-1 flex-col gap-5 p-7`}>
               <h2 className="h3 text-fg-brand">Ce que vous pouvez encore changer</h2>
@@ -118,6 +120,7 @@ export default function ConfirmationPage() {
                 </div>
               </div>
             </div>
+          </div>
           </div>
         </div>
       </section>
