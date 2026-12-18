@@ -18,6 +18,7 @@
   --color-fg-tertiary: var(--text-icon-tertiary);
   --color-fg-brand: var(--text-icon-brand);
   --color-fg-brand-on-dark: var(--text-icon-brand-on-dark);
+  --color-fg-danger: var(--text-icon-danger);
   --color-fg-accent: var(--text-icon-accent);
   --color-fg-inverted: var(--text-icon-inverted);
   --color-fg-inverted-secondary: var(--text-icon-inverted-secondary);

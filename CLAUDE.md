@@ -17,7 +17,7 @@
 | `/reunions` | Liste des espaces (Réserver une salle) | `301:9601` |
 | `/espaces/auteuil` | Fiche salle · Auteuil (sélection + récap) | `301:9706` |
 | `/reservation` | Tunnel « Confirmer et réserver » (4 étapes) | `301:9870` (étape 1 seulement) |
-| `/confirmation` | « Votre espace est réservé » | *pas dans Figma* |
+| `/confirmation` | « Votre espace est réservé » | `307:12444` |
 
 Figma : fichier `GLg9X14W36kMnMgti7DjcG` (Urban Station). Maquettes à jour : section `306:8660` (v2, 18/12/2026). Header : composant `203:2338` (+ variante transparente `301:9690`).
 - Design System : page `11:147` · Foundations (tokens, couleurs, typo) : page `0:1` · Hi-Fi : page `10:2329`
@@ -87,7 +87,7 @@ Noter ici au fil de l'eau les décisions de DA validées et les écarts avec Fig
 - Décorations sur la photo Auteuil (Home, carte éditoriale M) : non reprises.
 - Les textes des accordéons « Notre équipe » (sauf Chargé(e) d'affaires) sont inventés.
 - Header (203:2338) : version transparente sur la page liste seulement, elle repasse en claire au défilement (pas à l'ouverture du menu). Menu « Nos espaces » (300:5657) ouvert au survol de « Réunions & évènements » ; les 4 cartes mènent toutes à la fiche Auteuil, « Bureaux » et « Gestion locatif » ne mènent nulle part.
-- Tunnel de réservation : seule l'étape 1 est dans Figma (256:2901). Étapes 2 (services), 3 (coordonnées), 4 (paiement) et l'écran « Votre espace est réservé » sont dessinés sur son modèle, contenus inventés (le site de référence n'affiche rien sans réservation en cours).
+- Tunnel de réservation : seule l'étape 1 est dans Figma (256:2901). Étapes 2 (services), 3 (coordonnées), 4 (paiement) sont dessinées sur son modèle, contenus inventés (le site de référence n'affiche rien sans réservation en cours).
 - Le tunnel réserve l'Espace Centenaire (comme Figma) alors que la fiche est celle d'Auteuil.
 - Modales de la barre de recherche (calendrier, créneau, effectif, lieu) : absentes de Figma, dessinées avec les tokens du DS.
 - Formes du hero : recodées en SVG dans `HeroDeco.tsx` (mêmes tracés que Figma) pour s'étirer du bord de la page jusqu'à l'image.
@@ -97,3 +97,4 @@ Noter ici au fil de l'eau les décisions de DA validées et les écarts avec Fig
 ### Journal DA
 - 18/12/2026 · v2 Figma : « Que voulez-vous faire » en grille de 4 cartes photo ; « Plan des lieux » sur fond rouge (red-500) ; fond gris (surface) autour de « Vous ne trouvez pas ? » sur la Home ; intro de la liste sur photo avec header transparent ; « L’histoire du lieu » (fond orange-200) sur la fiche ; liens du header en bleu marque.
 - 18/12/2026 · Hero Home : animation au chargement (une seule fois) : les lignes se tracent, les Symboles roulent dessus comme une rame puis font un petit mouvement. Même animation sur l'illustration de la carte « Ils ont réuni leurs équipes », lancée quand elle apparaît à l'écran, et sur le bandeau du footer. Pas d'animation en continu (perturbe la lecture), pas d'effet à la souris. Désactivée si « réduire les animations ».
+- 18/12/2026 · Confirmation refaite d'après Figma (307:12444) : colonne centrée de 720 px, photo de l'espace, « Et maintenant ? », « Ce que vous pouvez encore changer » + carte interlocutrice (Sonia Aubanel). Le récapitulatif de prix n'y figure plus. Nouveau token `--text-icon-danger` (#b7221e). Dans Figma, le header de cette page est sur fond gris ; ici il reste blanc (composant partagé).

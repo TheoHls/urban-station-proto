@@ -53,6 +53,7 @@
   --text-icon-tertiary: var(--color-pearl-500);    /* #98a0bc */
   --text-icon-brand: var(--color-blue-900);        /* #1f3c90 */
   --text-icon-brand-on-dark: var(--color-blue-100);/* #dbeafe : titres sur fond inverted */
+  --text-icon-danger: #b7221e;                     /* action destructrice (Annuler la réservation) */
   --text-icon-accent: var(--color-jade-700);       /* #058072 */
   --text-icon-inverted: #ffffff;
   --text-icon-inverted-secondary: #ffffffbf;
