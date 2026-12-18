@@ -5,7 +5,7 @@
    À placer dans un parent `relative` qui a la largeur du conteneur (1200 px), aligné sur le haut de l'image.
    Animation au chargement (une seule fois, classes .hero-* dans index.css) : chaque ligne se trace depuis son
    extrémité, le Symbole roule le long de la ligne comme une rame puis s'installe avec un petit mouvement. */
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 const CONTAINER = 1200
 const R = 17.91 // tangente de l'arrondi (rayon 40) des tracés Figma
@@ -104,6 +104,9 @@ function useInView() {
     io.observe(el)
     return () => io.disconnect()
   }, [])
+  // L'horloge des animations SVG (<animateMotion>) part au chargement de la page : sans remise à zéro,
+  // les Symboles auraient déjà fini leur trajet au moment où l'on arrive sur l'illustration
+  useLayoutEffect(() => { if (seen) ref.current?.setCurrentTime(0) }, [seen])
   return [ref, seen] as const
 }
 
