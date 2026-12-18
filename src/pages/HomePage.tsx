@@ -136,9 +136,9 @@ function WhatToDo() {
         </div>
         <div className="grid h-[640px] grid-cols-4 grid-rows-2 gap-4">
           {cards.map((c) => (
-            <Link key={c.label} to={c.to} className={cx('group flex flex-col overflow-hidden rounded-2xl bg-default', c.area)}>
+            <Link key={c.label} to={c.to} className={cx('group flex flex-col overflow-hidden rounded-2xl', c.band, c.area)}>
               <div className="relative min-h-0 flex-1 overflow-hidden">
-                <img src={`/images/photos/${c.image}`} alt="" className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
+                <img src={`/images/photos/${c.image}`} alt="" decoding="sync" className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
               </div>
               <div className={cx('flex items-center gap-4 p-6', c.band)}>
                 {c.icon && <img src={`/images/brand/${c.icon}`} alt="" width={48} height={48} className="size-12 shrink-0" />}
