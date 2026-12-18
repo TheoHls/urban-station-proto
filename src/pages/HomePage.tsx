@@ -342,7 +342,7 @@ function MapSection() {
                     </div>
                   </div>
                 </article>
-                <span className="relative z-10 size-6 rounded-full border-[6px] border-[var(--illustration-pink)] bg-default" />
+                <span className="relative z-10 -my-0.5 size-7 rounded-full border-[6px] border-[var(--illustration-pink)] bg-default" />
               </div>
             ))}
           </div>
