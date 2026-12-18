@@ -75,8 +75,9 @@ export default function Header({ tone = 'light' }: { tone?: 'light' | 'transpare
                         {SPACES.map((s) => (
                           <Link key={s.label} to="/espaces/auteuil" className="group relative flex flex-col justify-end overflow-hidden rounded-lg">
                             <img src={s.image} alt="" className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
-                            {/* Bandeau du titre : flou + dégradé vers le noir (Figma 300:5664) */}
-                            <span className="relative bg-gradient-to-b from-black/0 to-black/60 p-3 backdrop-blur-[4px]">
+                            {/* Flou progressif : nul en haut, plein en bas (masque en dégradé) + voile sombre (Figma 300:5664) */}
+                            <span className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-black/0 to-black/60 backdrop-blur-[6px] [mask-image:linear-gradient(to_bottom,transparent,black_70%)]" />
+                            <span className="relative p-3">
                               <span className="block text-[24px] font-bold leading-[1.1] tracking-[-0.01em] text-fg-inverted [font-family:var(--font-display)]">{s.label}</span>
                             </span>
                           </Link>
@@ -90,7 +91,8 @@ export default function Header({ tone = 'light' }: { tone?: 'light' | 'transpare
                         <img src={M + 'symbole-anneau.svg'} alt="" width={120} height={120} className="absolute left-[-55.6px] top-0 size-[120px]" />
                         <img src={M + 'menu-voir-tout-arriere.jpg'} alt="" className="absolute left-[33px] top-[85px] size-[120px] -rotate-4 rounded-lg border-4 border-white object-cover shadow-overlay transition-transform duration-500 ease-out group-hover:-rotate-6" />
                         <img src={M + 'menu-centenaire.jpg'} alt="" className="absolute left-[85px] top-[25px] size-[120px] rounded-lg border-4 border-white object-cover shadow-overlay transition-transform duration-500 ease-out group-hover:rotate-1" />
-                        <span className="relative flex items-center gap-2 p-3 backdrop-blur-[4px]">
+                        <span className="absolute inset-x-0 bottom-0 h-20 backdrop-blur-[6px] [mask-image:linear-gradient(to_bottom,transparent,black_70%)]" />
+                        <span className="relative flex items-center gap-2 p-3">
                           <span className="flex-1 text-[24px] font-bold leading-[1.1] tracking-[-0.01em] text-fg-inverted [font-family:var(--font-display)]">Voir tout</span>
                           <ArrowRight size={24} className="text-fg-inverted transition-transform duration-200 group-hover:translate-x-1" />
                         </span>
