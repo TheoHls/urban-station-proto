@@ -107,7 +107,9 @@ export function TestimonialsDeco({ className }: { className?: string }) {
   const jade = 'M-9 114H124C135.046 114 144 105.046 144 94V88'
   const blue = 'M297 114H280.964C269.919 114 260.964 105.046 260.964 94V79C260.964 67.9543 252.01 59 240.964 59H224'
   return (
-    <svg ref={ref} width={288} height={118} viewBox="0 0 288 118" fill="none" className={className}>
+    // overflow visible : en roulant sur les lignes du haut et du bas, les Symboles dépassent du cadre de 118 px
+    // (c'est la carte, en overflow hidden, qui découpe)
+    <svg ref={ref} width={288} height={118} viewBox="0 0 288 118" fill="none" overflow="visible" className={className}>
       {play && (
         <>
           <path d={yellow} stroke="var(--illustration-orange)" {...thick} style={delay(0)} />
