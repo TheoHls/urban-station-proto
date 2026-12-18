@@ -86,7 +86,7 @@ Noter ici au fil de l'eau les décisions de DA validées et les écarts avec Fig
 - Pastilles de ligne de métro : dessinées en CSS (`MetroLine` dans `ui.tsx`), pas les SVG officiels.
 - Décorations sur la photo Auteuil (Home, carte éditoriale M) : non reprises.
 - Les textes des accordéons « Notre équipe » (sauf Chargé(e) d'affaires) sont inventés.
-- Header (203:2338) : version transparente sur la page liste seulement, elle repasse en claire au défilement ou à l'ouverture du menu. Menu « Nos espaces » ouvert au survol de « Réunions & évènements » ; les 4 cartes mènent toutes à la fiche Auteuil, « Bureaux » et « Gestion locatif » ne mènent nulle part.
+- Header (203:2338) : version transparente sur la page liste seulement, elle repasse en claire au défilement (pas à l'ouverture du menu). Menu « Nos espaces » (300:5657) ouvert au survol de « Réunions & évènements » ; les 4 cartes mènent toutes à la fiche Auteuil, « Bureaux » et « Gestion locatif » ne mènent nulle part.
 - Tunnel de réservation : seule l'étape 1 est dans Figma (256:2901). Étapes 2 (services), 3 (coordonnées), 4 (paiement) et l'écran « Votre espace est réservé » sont dessinés sur son modèle, contenus inventés (le site de référence n'affiche rien sans réservation en cours).
 - Le tunnel réserve l'Espace Centenaire (comme Figma) alors que la fiche est celle d'Auteuil.
 - Modales de la barre de recherche (calendrier, créneau, effectif, lieu) : absentes de Figma, dessinées avec les tokens du DS.

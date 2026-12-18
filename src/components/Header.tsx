@@ -1,9 +1,10 @@
 /* Header (Figma 203:2338) : fixe en haut de l'écran (72 px).
    tone="transparent" (Figma 301:9690) : posé sur une photo (page liste), texte blanc ;
-   il repasse en version claire dès qu'on fait défiler.
-   « Réunions & évènements » ouvre le menu « Nos espaces » (267:12208) au survol. */
+   il repasse en version claire dès qu'on fait défiler (pas à l'ouverture du menu).
+   « Réunions & évènements » ouvre le menu « Nos espaces » (300:5657) au survol. */
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import { Button, cx } from './ui'
 
 const M = '/images/menu/'
@@ -42,7 +43,8 @@ export default function Header({ tone = 'light' }: { tone?: 'light' | 'transpare
   const show = () => { window.clearTimeout(timer.current); setOpen(true) }
   const hide = () => { timer.current = window.setTimeout(() => setOpen(false), 120) }
 
-  const dark = tone === 'transparent' && !scrolled && !open
+  // Transparent tant qu'on n'a pas défilé (le menu ouvert ne change rien)
+  const dark = tone === 'transparent' && !scrolled
   const link = cx('t-md-medium flex items-center gap-1 transition-colors', dark ? 'text-fg-inverted hover:text-fg-inverted-secondary' : 'text-fg-brand hover:text-fg')
 
   return (
@@ -67,25 +69,33 @@ export default function Header({ tone = 'light' }: { tone?: 'light' | 'transpare
                 <div className="flex h-[400px] w-[724px] flex-col gap-4 rounded-3xl bg-brand p-6 shadow-modal">
                   <p className="h3 text-fg-inverted">Nos espaces</p>
                   <div className="flex min-h-0 flex-1 gap-3">
-                    <div className="grid flex-1 grid-cols-2 grid-rows-2 gap-3">
-                      {SPACES.map((s) => (
-                        <Link key={s.label} to="/espaces/auteuil" className="group relative flex flex-col justify-end overflow-hidden rounded-lg">
-                          <img src={s.image} alt="" className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
-                          {/* Flou progressif : nul en haut, plein en bas (masque en dégradé) + voile sombre */}
-                          <span className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-black/0 to-black/50 backdrop-blur-[6px] [mask-image:linear-gradient(to_bottom,transparent,black_70%)]" />
-                          <span className="relative p-3">
-                            <span className="block text-[24px] font-bold leading-[1.1] tracking-[-0.01em] text-fg-inverted [font-family:var(--font-display)]">{s.label}</span>
-                          </span>
-                        </Link>
-                      ))}
+                    <div className="flex flex-1 flex-col gap-3">
+                      <p className="caption uppercase text-fg-inverted">Les plus réservés</p>
+                      <div className="grid flex-1 grid-cols-2 grid-rows-2 gap-3">
+                        {SPACES.map((s) => (
+                          <Link key={s.label} to="/espaces/auteuil" className="group relative flex flex-col justify-end overflow-hidden rounded-lg">
+                            <img src={s.image} alt="" className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
+                            {/* Bandeau du titre : flou + dégradé vers le noir (Figma 300:5664) */}
+                            <span className="relative bg-gradient-to-b from-black/0 to-black/60 p-3 backdrop-blur-[4px]">
+                              <span className="block text-[24px] font-bold leading-[1.1] tracking-[-0.01em] text-fg-inverted [font-family:var(--font-display)]">{s.label}</span>
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
                     </div>
-                    <Link to="/reunions" className="group relative flex h-[301px] w-[240.8px] shrink-0 flex-col justify-end overflow-hidden rounded-lg bg-[var(--illustration-jade)]">
-                      <img src={M + 'symbole-anneau.svg'} alt="" width={120} height={120} className="absolute left-[-55.6px] top-0 size-[120px]" />
-                      <img src={M + 'menu-voir-tout.jpg'} alt="" className="absolute left-[33px] top-[117px] size-[120px] -rotate-4 rounded-lg border-4 border-white object-cover shadow-overlay transition-transform duration-500 ease-out group-hover:-rotate-6" />
-                      <img src={M + 'menu-centenaire.jpg'} alt="" className="absolute left-[85px] top-[49px] size-[120px] rounded-lg border-4 border-white object-cover shadow-overlay transition-transform duration-500 ease-out group-hover:rotate-1" />
-                      <img src={M + 'symbole-etoile.svg'} alt="" width={120} height={120} className="absolute left-[176.4px] top-[173px] size-[120px]" />
-                      <span className="relative p-3 text-[24px] font-bold leading-[1.1] tracking-[-0.01em] text-fg-inverted [font-family:var(--font-display)]">Voir tout</span>
-                    </Link>
+                    <div className="flex flex-col gap-2">
+                      <p className="caption uppercase text-fg-inverted">Nos 21 espaces</p>
+                      <Link to="/reunions" className="group relative flex w-[240.8px] flex-1 flex-col justify-end overflow-hidden rounded-lg bg-[var(--illustration-jade)]">
+                        <img src={M + 'symbole-etoile.svg'} alt="" width={120} height={120} className="absolute left-[164.8px] top-[90.5px] size-[120px]" />
+                        <img src={M + 'symbole-anneau.svg'} alt="" width={120} height={120} className="absolute left-[-55.6px] top-0 size-[120px]" />
+                        <img src={M + 'menu-voir-tout-arriere.jpg'} alt="" className="absolute left-[33px] top-[85px] size-[120px] -rotate-4 rounded-lg border-4 border-white object-cover shadow-overlay transition-transform duration-500 ease-out group-hover:-rotate-6" />
+                        <img src={M + 'menu-centenaire.jpg'} alt="" className="absolute left-[85px] top-[25px] size-[120px] rounded-lg border-4 border-white object-cover shadow-overlay transition-transform duration-500 ease-out group-hover:rotate-1" />
+                        <span className="relative flex items-center gap-2 p-3 backdrop-blur-[4px]">
+                          <span className="flex-1 text-[24px] font-bold leading-[1.1] tracking-[-0.01em] text-fg-inverted [font-family:var(--font-display)]">Voir tout</span>
+                          <ArrowRight size={24} className="text-fg-inverted transition-transform duration-200 group-hover:translate-x-1" />
+                        </span>
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>
