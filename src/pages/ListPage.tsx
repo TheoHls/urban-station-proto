@@ -23,7 +23,9 @@ export default function ListPage() {
   return (
     <>
       <Header tone="transparent" />
-      {/* Intro sur photo (Figma 301:9602) : le header transparent est posé dessus */}
+      {/* Intro sur photo (Figma 301:9602) : le header transparent est posé dessus.
+          Symboles remontés de 11,5 px : la boîte de ligne de DIN Condensed a 23 px de vide sous la ligne de base,
+          on les centre sur les majuscules comme dans Figma. */}
       <section className="relative flex h-[560px] flex-col pb-6 pt-[120px]">
         <img src="/images/photos/liste-hero-urban-station.jpg" alt="" className="absolute inset-0 size-full object-cover" />
         <img src="/images/visuals/liste-hero-voile.png" alt="" className="absolute inset-0 size-full" />
@@ -33,9 +35,9 @@ export default function ListPage() {
             <div className="flex items-end justify-between">
               <h1 className="h1 flex w-[734px] flex-wrap items-center gap-x-2 gap-y-1 text-fg-inverted">
                 Réservez un espace pour votre
-                <img src="/images/brand/symbole-illu-tulipe.svg" alt="" width={56} height={56} className="size-14" />
+                <img src="/images/brand/symbole-illu-tulipe.svg" alt="" width={56} height={56} className="relative -top-[11.5px] size-14" />
                 réunion ou
-                <img src="/images/brand/symbole-illu-arche.svg" alt="" width={56} height={56} className="size-14" />
+                <img src="/images/brand/symbole-illu-arche.svg" alt="" width={56} height={56} className="relative -top-[11.5px] size-14" />
                 évènement
               </h1>
               <p className="t-md-medium w-[411px] text-right text-fg-inverted">
