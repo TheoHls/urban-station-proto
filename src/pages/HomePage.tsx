@@ -30,6 +30,11 @@ export default function HomePage() {
 
 /* ---------------- Hero ---------------- */
 function Hero() {
+  const photo = useRef<HTMLImageElement>(null)
+  const [photoReady, setPhotoReady] = useState(false)
+  // Photo décodée + 2 images d'écran : la page est posée avant le départ de l'animation
+  const onPhoto = () => photo.current?.decode().catch(() => {}).then(() => requestAnimationFrame(() => requestAnimationFrame(() => setPhotoReady(true))))
+  useEffect(() => { if (photo.current?.complete) onPhoto() }, [])
   const figures = [
     ['350 000', 'm²', 'exploités chaque jour à Paris et en Île-de-France'],
     ['12 000', 'clients', 'accompagnés par nos équipes d’hospitality'],
@@ -49,9 +54,10 @@ function Hero() {
         </div>
 
         <div className="relative h-[566px]">
-          <HeroDeco />
+          {/* Les lignes s'animent une fois la photo affichée : le chargement ne vient pas saccader l'animation */}
+          {photoReady && <HeroDeco />}
           <div className="absolute inset-0 overflow-hidden rounded-[64px]">
-            <img src="/images/photos/hero-bastille-terrasse.png" alt="" className="size-full object-cover" />
+            <img ref={photo} src="/images/photos/hero-bastille-terrasse.jpg" alt="" fetchPriority="high" onLoad={onPhoto} className="size-full object-cover" />
           </div>
           <div className="absolute inset-x-6 top-6">
             <SearchBar initial={{ peoplePlaceholder: 50 }} />

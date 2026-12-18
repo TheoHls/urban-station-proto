@@ -44,7 +44,7 @@ export default function SpacePage() {
             <img src="/images/photos/centenaire-auditorium.jpg" alt="" className="h-full w-[596px] object-cover" />
             <div className="grid flex-1 grid-cols-2 grid-rows-2 gap-1.5">
               <img src="/images/photos/auteuil-colonnes.jpg" alt="" className="size-full object-cover" />
-              <img src="/images/photos/auteuil-evenement.png" alt="" className="size-full object-cover" />
+              <img src="/images/photos/auteuil-evenement.jpg" alt="" className="size-full object-cover" />
               <img src="/images/photos/auteuil-diner.jpg" alt="" className="size-full object-cover" />
               <div className="relative">
                 <img src="/images/photos/auteuil-equipe.jpg" alt="" className="size-full object-cover" />
