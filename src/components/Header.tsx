@@ -50,7 +50,7 @@ export default function Header({ tone = 'light' }: { tone?: 'light' | 'transpare
   return (
     <header className={cx('top-0 z-50 py-4 transition-[background-color,box-shadow] duration-200',
       tone === 'transparent' ? 'fixed inset-x-0' : 'sticky',
-      dark ? 'bg-transparent' : 'bg-default', scrolled && 'shadow-raised')}>
+      dark ? 'bg-transparent' : 'bg-surface', scrolled && 'shadow-raised')}>
       {/* Version transparente : léger voile bleu en haut pour la lisibilité (Figma 301:9690) */}
       <div className={cx('pointer-events-none absolute inset-0 bg-gradient-to-b from-brand/50 to-transparent transition-opacity duration-200', dark ? 'opacity-100' : 'opacity-0')} />
       <div className="container-us relative flex items-center justify-between">
